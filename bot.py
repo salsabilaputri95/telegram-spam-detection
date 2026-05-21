@@ -1,3 +1,4 @@
+import asyncio
 import os
 from pathlib import Path
 
@@ -31,8 +32,9 @@ async def detect_message(update: Update, context: ContextTypes.DEFAULT_TYPE) -> 
         return
 
     detector = context.application.bot_data["detector"]
-    result = detector.predict(text)
-    await update.message.reply_text(
+    status_message = await update.message.reply_text("Sedang memproses pesan...")
+    result = await asyncio.to_thread(detector.predict, text)
+    await status_message.edit_text(
         "Hasil deteksi:\n"
         f"Spam: {result['spam_percent']:.2f}%\n"
         f"Bukan spam: {result['ham_percent']:.2f}%\n"
