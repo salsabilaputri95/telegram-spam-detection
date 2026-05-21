@@ -4,7 +4,7 @@ Bot Telegram ini menerima pesan teks lalu menampilkan persentase spam dan bukan 
 
 ## Catatan model
 
-Model di folder `model` dibaca sebagai model Hugging Face `BertForSequenceClassification`.
+Model di folder `model` dibaca sebagai model klasifikasi teks berbasis Transformers.
 Secara default bot menganggap label `0` sebagai bukan spam dan label sisanya sebagai spam.
 Jika mapping label model Anda berbeda, atur `SPAM_CLASS_IDS` dan `HAM_CLASS_IDS` di file `.env`.
 
@@ -22,7 +22,7 @@ python bot.py
 
 ## Format model
 
-Model yang dipakai di sini adalah model Hugging Face yang bisa dimuat dengan `AutoTokenizer` dan `AutoModelForSequenceClassification`.
+Model yang dipakai di sini adalah model yang bisa dimuat dengan `AutoTokenizer` dan `AutoModelForSequenceClassification`.
 Jika label spam/bukan spam pada model Anda tidak mengikuti split default, ubah `SPAM_CLASS_IDS` dan `HAM_CLASS_IDS`.
 
 ## Respons bot
