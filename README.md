@@ -13,7 +13,14 @@ Jika mapping label model Anda berbeda, atur `SPAM_CLASS_IDS` dan `HAM_CLASS_IDS`
 1. Salin `.env.example` menjadi `.env`.
 2. Isi `TELEGRAM_BOT_TOKEN` dengan token bot Telegram Anda.
 3. Letakkan folder model hasil training Anda di `model/`.
-4. Jalankan:
+4. Buat virtual environment dan aktifkan:
+
+```powershell
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+```
+
+5. Install dependency dan jalankan:
 
 ```bash
 pip install -r requirements.txt
